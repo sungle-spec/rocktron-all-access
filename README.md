@@ -11,8 +11,7 @@ and [hardware evidence plan](docs/HARDWARE_TEST_PLAN.md).
 
 ## Run
 
-Python 3.9+ still runs the editor. Python 3.9 reached upstream end of life on
-2025-10-31; prefer a currently supported CPython such as 3.12. From this checkout:
+Python 3.11+ runs the editor. Python 3.12 is the preferred runtime. From this checkout:
 
 ```bash
 bash run.sh

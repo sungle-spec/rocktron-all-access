@@ -81,8 +81,7 @@ node --check static/editor.js
 ```
 
 CI runs the Python suite, legacy harness, and JavaScript syntax check on Python
-3.9 and 3.12 on Ubuntu 24.04. `setup-python` still provides CPython 3.9 even
-though that interpreter is upstream end-of-life. Ubuntu 22.04 hosted runners
-are deprecated. Actual UI behavior and hardware acceptance need separate checks.
+3.11 and 3.12 on Ubuntu 24.04. Ubuntu 22.04 hosted runners are deprecated.
+Actual UI behavior and hardware acceptance need separate checks.
 The audit includes a local Chromium smoke test with MIDI disabled; this is not
 physical-device verification.

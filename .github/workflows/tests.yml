@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.9', '3.12']
+        python: ['3.11', '3.12']
     env:
       AA_DISABLE_MIDI: '1'
     steps:

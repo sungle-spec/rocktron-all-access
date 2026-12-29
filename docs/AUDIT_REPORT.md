@@ -148,8 +148,8 @@ unavailable, and the editor continued in file-only mode.
 | Severity | Finding | Disposition |
 |---|---|---|
 | Medium | Public README, architecture, and user-manual text still described a private working tree, private `reference/` captures, and `docs/archive/`. | Corrected to match this public snapshot. Private-capture tests still skip when those files are absent. |
-| Medium | Runtime pins lagged current Flask-SocketIO / Socket.IO / Engine.IO / simple-websocket releases, including later Engine.IO payload-limit and CORS hardening. | Updated pins and retested. `bidict` stays at 0.23.1 because 0.24 requires Python 3.11+. |
-| Medium | CI still used deprecated Ubuntu 22.04 runners and older Actions majors. | Workflow now uses Ubuntu 24.04, checkout/setup-python/setup-node v7, and Node 24. Python 3.9 remains in the matrix for the documented baseline. |
+| Medium | Runtime pins lagged current Flask-SocketIO / Socket.IO / Engine.IO / simple-websocket releases, including later Engine.IO payload-limit and CORS hardening. | Updated pins and retested. After dropping Python 3.9, `bidict` moved to 0.24.1. |
+| Medium | CI still used deprecated Ubuntu 22.04 runners and older Actions majors. | Workflow now uses Ubuntu 24.04, checkout/setup-python/setup-node v7, and Node 24. The matrix is Python 3.11 and 3.12. |
 | Low | Socket.IO CORS allowed `localhost` and `127.0.0.1` but not `[::1]`, while the Host/Origin guard already accepted IPv6 loopback. | Added the IPv6 loopback origin and an API regression. |
 | Low | About/Channels UI copy overstated switch-type confirmation, said PER-PR routing was not reverse-engineered, called songs “banks”, and pointed to README acknowledgments that do not exist. | Copy corrected to match current evidence and features. |
 | Low | `AA_BIND` comments implied LAN exposure, but the Host guard still requires a loopback Host header. | Comments and getting-started notes now match the guard. |
@@ -163,3 +163,11 @@ Verification after these changes: 33 unittest cases (one private-capture skip),
 45/45 synthetic codec checks, `pip-audit` of the updated pins, JavaScript
 syntax check, Engine.IO polling plus WebSocket upgrade, and the optional
 Chromium smoke test with MIDI disabled.
+
+## CI follow-up (2026-12-29)
+
+PR CI `test (3.9)` failed after `setup-python` successfully installed CPython
+3.9.25 on Ubuntu 24.04. The job then imported `simple-websocket` 1.3.1, whose
+`str | None` annotation raises `TypeError` on Python 3.9. `test (3.12)` passed.
+Python 3.9 is upstream end-of-life, so the documented minimum is now 3.11,
+matching `bidict` 0.24.1. CI covers 3.11 and 3.12.

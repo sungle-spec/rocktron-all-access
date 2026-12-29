@@ -1,7 +1,7 @@
 # Getting Started
 
-Use Python 3.9+ and a USB-MIDI interface for live MIDI, or work with files offline.
-Python 3.9 is upstream end-of-life; Python 3.12 is the preferred runtime.
+Use Python 3.11+ and a USB-MIDI interface for live MIDI, or work with files offline.
+Python 3.12 is the preferred runtime.
 This is a partial reverse-engineered editor, not a verified restore utility.
 
 ## Launch
