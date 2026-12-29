@@ -11,7 +11,7 @@ and [hardware evidence plan](docs/HARDWARE_TEST_PLAN.md).
 
 ## Run
 
-Python 3.9+ is the documented baseline. From this checkout:
+Python 3.11+ runs the editor. Python 3.12 is the preferred runtime. From this checkout:
 
 ```bash
 bash run.sh
@@ -23,10 +23,11 @@ The launchers create `.venv` and install `requirements.txt` when the environment
 is absent. The shell launcher also refreshes requirements when the requirements file changes;
 the Windows launcher checks them each time. Failed installations stop startup. Open
 <http://localhost:5002>. The default bind is loopback; there is no user authentication.
-Do not expose the service publicly. The public distribution is
-[rocktron-all-access](https://github.com/sungle-spec/rocktron-all-access).
-The public source is synchronized from a reviewed allowlist; private history
-and hardware evidence stay in the private working repo.
+Do not expose the service publicly. Requests whose Host header is not
+`localhost`, `127.0.0.1`, or `::1` are refused, so setting `AA_BIND` alone
+does not make the editor usable from another machine. This repository is the
+public distribution: [rocktron-all-access](https://github.com/sungle-spec/rocktron-all-access).
+Private history and hardware evidence stay in the private working repo.
 
 ## File editing and live controls
 
@@ -70,7 +71,8 @@ remains unproven. See the [hardware plan](docs/HARDWARE_TEST_PLAN.md).
 ```bash
 AA_DISABLE_MIDI=1 .venv/bin/python -m unittest discover -s tests -v
 PYTHONDONTWRITEBYTECODE=1 python3 tools/uat_headless.py
-PYTHONDONTWRITEBYTECODE=1 python3 tools/uat_headless.py reference/baseline-pre-RE.syx
+# Optional, only when a private baseline dump is present:
+# PYTHONDONTWRITEBYTECODE=1 python3 tools/uat_headless.py reference/baseline-pre-RE.syx
 node --check static/editor.js
 ```
 
@@ -88,20 +90,21 @@ recorded in the [audit](docs/AUDIT_REPORT.md).
 
 ## Reference data and public export
 
-This private working tree tracks raw `.syx` dumps, a Rocktron manual PDF, and a
-personal workbook. T7 raw captures and the referenced photo are missing. Historical
-Git commits retain personal author information, paths, and deleted rig exports.
-Nothing in this documentation change sanitizes history or author metadata.
+This public snapshot contains reviewed source, current docs, tests, and assets.
+It does not include raw `.syx` dumps, the Rocktron manual PDF, the personal
+workbook, private `docs/archive/`, or `reference/`. T7 raw captures and the
+referenced photo are also absent here. Protocol tests that need those private
+captures skip when the files are missing.
 
-Public export must use an explicit allowlist reviewed for code, docs, assets,
-and licensing. Do not copy the whole tree, `.git`, `reference/`, environments,
-or private captures. Do not delete dumps to prepare an export. Use `python3 tools/export_public.py /path/to/new-snapshot`; the destination
-must not exist. Review its manifest and output before publication.
+The exporter remains in this tree so a private working copy can rebuild a
+public snapshot from an explicit allowlist. Do not copy a whole private tree,
+`.git`, `reference/`, environments, or private captures. Do not delete dumps
+to prepare an export. Use `python3 tools/export_public.py /path/to/new-snapshot`;
+the destination must not exist. Review its manifest and output before publication.
 MIT covers project-authored material; it does not establish redistribution rights
 for the manual, workbook, or reference data.
 
-Historical working plans are in private `docs/archive/` and are not current
-procedures; the public snapshot deliberately excludes that directory. Manual references: [summary](docs/MANUAL_SUMMARY.md),
+Manual references: [summary](docs/MANUAL_SUMMARY.md),
 [MIDI chart](docs/MIDI_SPEC.md).
 
 ## Support and license

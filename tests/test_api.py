@@ -48,6 +48,10 @@ class APITests(unittest.TestCase):
                 r = self.client.post('/api/dump/load', json={'hex':self.buf.hex()}, headers=headers)
                 self.assertEqual(403,r.status_code)
         self.assertEqual(403, self.client.get('/api/dump/status', headers={'Host':'attacker.invalid'}).status_code)
+        self.assertEqual(200, self.client.get('/api/dump/status', headers={'Host':'[::1]:5002'}).status_code)
+        r = self.client.post('/api/dump/load', json={'hex':self.buf.hex()},
+                             headers={'Host':'[::1]:5002', 'Origin':'http://[::1]:5002'})
+        self.assertEqual(200, r.status_code, r.get_json())
 
     def test_csrf_mismatch_refused_and_token_works(self):
         token = self.client.get('/api/dump/status').headers['X-AA-CSRF']

@@ -76,7 +76,7 @@
       <circle cx="15.5" cy="15.5" r="1.6" fill="currentColor" stroke="none"/>
     </svg>
   </button>
-  <button data-tab="songs" data-tip="Songs (150 banks of presets)" aria-label="Songs">
+  <button data-tab="songs" data-tip="Songs (150 songs × 15 preset slots)" aria-label="Songs">
     <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"
          stroke-linecap="round" stroke-linejoin="round">
       <path d="M 7 16 L 7 5 L 17 4 L 17 14"/>
@@ -274,7 +274,7 @@
 <!-- ─────────────────────── Songs ─────────────────────── -->
 <section id="tab-songs" class="tab-content">
   <div class="panel" style="max-width:920px">
-    <h3>Songs — 150 banks of presets (SONG/SET P2)</h3>
+    <h3>Songs — 150 songs × 15 preset slots (SONG/SET P2)</h3>
     <div class="row" style="gap:10px">
       <label>Song
         <select id="songs-pick" onchange="renderSong()" style="min-width:80px"></select>
@@ -346,9 +346,10 @@
     <div class="switch-grid" id="switch-type-grid"></div>
     <div style="margin-top:10px">
       <button class="primary" onclick="saveSwitchTypesToDump()">Save switch types to dump</button>
-      <span class="hint" style="font-size:9px;">Confirmed 2026-07-20 via
-        hardware capture (5 independent single-edit tests, zero
-        contradictions). Use Write All afterwards to push to the device.</span>
+      <span class="hint" style="font-size:9px;">Reported 2026-07-20 from
+        T7 session notes plus tracked T5/T6 compound edits. T7 raw files
+        are not in this checkout. Use Write All afterwards only as an
+        experimental hardware write.</span>
     </div>
   </div>
   <div class="panel">
@@ -356,10 +357,9 @@
     <div class="switch-grid" id="ia-routing-grid"></div>
     <div style="font-size:11px;color:var(--mute);margin-top:6px;">
       Defaults are the MUSE rig CC mapping. Edits save to your browser
-      and apply immediately. The actual on-device per-switch config is
-      stored inside each preset (SETUP P4 GLOBAL/PER PR) and is not yet
-      reverse-engineered — these settings only drive the virtual
-      foot controller.
+      and apply immediately. On-device PER-PR routing is decoded for
+      inspection only and is not edited here — these settings only drive
+      the virtual foot controller.
     </div>
   </div>
   <div class="panel">
@@ -784,8 +784,8 @@
     </p>
 
     <p style="color:var(--mute);font-size:11px;margin-top:14px;">
-       MIT license. Reverse-engineered from real hardware over six iterative
-       capture/diff cycles. Acknowledgments in the README.
+       MIT license. Reverse-engineered from tracked captures and session
+       reports. See the README and docs/ for evidence limits.
     </p>
   </div>
 </section>

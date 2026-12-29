@@ -15,13 +15,13 @@ are browser downloads, not writes back to the source filename.
 | `templates/index.html` | Markup, controller SVG, existing inline event bindings |
 | `static/editor.css` | Extracted editor styles |
 | `static/editor.js` | Classic browser script; hydration, renderers, API calls, virtual controller |
-| `static/vendor/` | Socket.IO 4.7.5 browser client and its MIT license, served locally |
+| `static/vendor/` | Socket.IO 4.8.4 browser client and its MIT license, served locally |
 | `tests/` | Real Flask-client tests, protocol regression tests, safe-export tests |
 | `tools/uat_headless.py` | Legacy pure-codec regression harness; no framework stubs or hardware |
 | `tools/analyze_captures.py`, `tools/diff_dumps.py` | Shared structural parser plus corpus/aligned-frame reports |
 | `tools/export_public.py` | Explicit public-source manifest, exports into a new directory only |
-| `docs/archive/` | Historical plans and reviews, preserved with supersession notices |
-| `reference/` | Private capture evidence and reference material; excluded from public exports |
+| `docs/archive/` | Present only in the private working repo; excluded from this public snapshot |
+| `reference/` | Private capture evidence and reference material; excluded from this public snapshot |
 
 `app.py` re-exports codec names for compatibility with earlier integrations.
 New code should import `rocktron.codec` directly. The legacy security module name
@@ -81,7 +81,7 @@ node --check static/editor.js
 ```
 
 CI runs the Python suite, legacy harness, and JavaScript syntax check on Python
-3.9 and 3.12 on pinned Ubuntu 22.04 (the rolling Ubuntu 26.04 image does not
-provide Python 3.9). Actual UI behavior and hardware acceptance need separate checks.
+3.11 and 3.12 on Ubuntu 24.04. Ubuntu 22.04 hosted runners are deprecated.
+Actual UI behavior and hardware acceptance need separate checks.
 The audit includes a local Chromium smoke test with MIDI disabled; this is not
 physical-device verification.
