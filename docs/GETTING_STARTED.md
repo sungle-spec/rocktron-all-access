@@ -1,6 +1,7 @@
 # Getting Started
 
 Use Python 3.9+ and a USB-MIDI interface for live MIDI, or work with files offline.
+Python 3.9 is upstream end-of-life; Python 3.12 is the preferred runtime.
 This is a partial reverse-engineered editor, not a verified restore utility.
 
 ## Launch
@@ -19,6 +20,8 @@ The shell launcher refreshes them when `requirements.txt` changes; the Windows
 launcher checks them each time. A failed install stops startup and can be retried.
 For manual installation use `.venv/bin/python -m pip install -r requirements.txt`
 (or the Windows equivalent). Keep the server local: it has no authentication.
+The Host guard accepts only loopback names, so a LAN bind does not by itself
+make the editor reachable from another machine.
 
 For explicit file-only use, `AA_DISABLE_MIDI=1 bash run.sh` avoids constructing
 hardware MIDI ports. The Socket.IO browser client is bundled locally. Optional

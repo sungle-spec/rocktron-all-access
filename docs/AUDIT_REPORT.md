@@ -138,3 +138,28 @@ running the refactored app. No MIDI or restore test is part of publication.
 See [HANDOVER.md](HANDOVER.md) for startup commands, checks, and the remaining
 hardware priorities. Commit identifiers and workflow status belong to Git history
 and GitHub Actions, rather than a self-referential source-commit identifier here.
+
+## Follow-up audit (2026-12-29)
+
+This public snapshot was re-read, installed, and retested offline. Hardware was
+not attached. MIDI construction failed closed on this host because ALSA was
+unavailable, and the editor continued in file-only mode.
+
+| Severity | Finding | Disposition |
+|---|---|---|
+| Medium | Public README, architecture, and user-manual text still described a private working tree, private `reference/` captures, and `docs/archive/`. | Corrected to match this public snapshot. Private-capture tests still skip when those files are absent. |
+| Medium | Runtime pins lagged current Flask-SocketIO / Socket.IO / Engine.IO / simple-websocket releases, including later Engine.IO payload-limit and CORS hardening. | Updated pins and retested. `bidict` stays at 0.23.1 because 0.24 requires Python 3.11+. |
+| Medium | CI still used deprecated Ubuntu 22.04 runners and older Actions majors. | Workflow now uses Ubuntu 24.04, checkout/setup-python/setup-node v7, and Node 24. Python 3.9 remains in the matrix for the documented baseline. |
+| Low | Socket.IO CORS allowed `localhost` and `127.0.0.1` but not `[::1]`, while the Host/Origin guard already accepted IPv6 loopback. | Added the IPv6 loopback origin and an API regression. |
+| Low | About/Channels UI copy overstated switch-type confirmation, said PER-PR routing was not reverse-engineered, called songs “banks”, and pointed to README acknowledgments that do not exist. | Copy corrected to match current evidence and features. |
+| Low | `AA_BIND` comments implied LAN exposure, but the Host guard still requires a loopback Host header. | Comments and getting-started notes now match the guard. |
+
+The sibling private repo `sungle-spec/rocktron-all-access-editor` has a later
+2026-12-24 note attributing Bank Style to tail `0x0E` by elimination from T2/T5.
+This public tree still treats Bank Style as unconfirmed and continues to ignore
+writes. That protocol claim was not imported here.
+
+Verification after these changes: 33 unittest cases (one private-capture skip),
+45/45 synthetic codec checks, `pip-audit` of the updated pins, JavaScript
+syntax check, Engine.IO polling plus WebSocket upgrade, and the optional
+Chromium smoke test with MIDI disabled.

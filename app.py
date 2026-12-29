@@ -2,8 +2,8 @@
 Rocktron All Access — Web Editor + Virtual Foot Controller
 
 Run:  python app.py  →  http://localhost:5002
-Mac:  pip3 install flask flask-socketio python-rtmidi
-Win:  pip  install flask flask-socketio python-rtmidi
+Install pinned dependencies with: python -m pip install -r requirements.txt
+Or use the launchers: bash run.sh  /  run.bat
 
 Protocol status (reverse-engineered — see docs/REVERSE_ENGINEERING.md):
   Manufacturer ID:  00 00 29 (Rocktron)
@@ -346,7 +346,8 @@ app = Flask(__name__, static_folder='static', template_folder='templates')
 _AA_PORT = int(os.environ.get('PORT', 5002))
 sio = SocketIO(app, async_mode='threading',
                cors_allowed_origins=[f'http://localhost:{_AA_PORT}',
-                                     f'http://127.0.0.1:{_AA_PORT}'])
+                                     f'http://127.0.0.1:{_AA_PORT}',
+                                     f'http://[::1]:{_AA_PORT}'])
 MIDI = MidiBridge(sio)
 
 # Hardening: random per-launch SECRET_KEY, Origin+CSRF guard, and dump
@@ -1100,10 +1101,10 @@ def on_connect():
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5002))
     # Loopback only by default — this editor streams SysEx straight to your
-    # rig and has no auth. Set AA_BIND=0.0.0.0 to expose on the LAN (only
-    # behind something that does auth — never expose it raw).
+    # rig and has no auth. AA_BIND can change the listen address, but the
+    # Host guard still accepts only localhost / 127.0.0.1 / ::1.
     host = os.environ.get('AA_BIND', '127.0.0.1')
     print(f"Rocktron All Access editor — http://localhost:{port}")
-    print(f"  bind: {host}  (AA_BIND=0.0.0.0 to expose on the LAN — not recommended)")
+    print(f"  bind: {host}  (loopback Host header required; LAN browsers are refused)")
     print(f"  python-rtmidi: {'yes' if HAS_RTMIDI else 'NO — pip install python-rtmidi'}")
     sio.run(app, host=host, port=port, allow_unsafe_werkzeug=True)

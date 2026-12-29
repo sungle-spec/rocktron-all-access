@@ -1,6 +1,6 @@
 # Audit and refactor handover
 
-Updated 2026-11-13. Start with the [audit report](AUDIT_REPORT.md) for evidence,
+Updated 2026-12-29. Start with the [audit report](AUDIT_REPORT.md) for evidence,
 fixes, verification limits, and dependency advisories. The
 [architecture guide](ARCHITECTURE.md) explains the refactored file layout.
 
@@ -35,10 +35,10 @@ intended. On Windows use `.venv\Scripts\python` and `run.bat`; Windows hardware
 behavior has not been tested by this audit. The launchers now retry failed installs
 and check changed requirements. No database migration or factory reset is needed.
 
-The audit passed 33 unittest cases, the legacy 47-check private-baseline harness
+The original audit passed 33 unittest cases, the legacy 47-check private-baseline harness
 and 45-check synthetic harness, and a Chromium smoke test. The public snapshot
 passes the same unittest suite with one private-capture test skipped. CI runs
-Python 3.9/3.12 on Ubuntu 22.04 (pinned after the rolling image dropped 3.9); consult the actual remote workflow result for the release commits.
+Python 3.9/3.12 on Ubuntu 24.04; consult the actual remote workflow result for the release commits.
 These checks establish software behavior, not hardware receipt or restore safety.
 
 Optional browser check, with Playwright and Chromium installed:

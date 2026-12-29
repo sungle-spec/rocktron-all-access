@@ -132,4 +132,4 @@ prove a crash mechanism. Preserve the failing edit sequence before controlled te
 - [Protocol evidence map](REVERSE_ENGINEERING.md): field layouts and provenance.
 - [Hardware plan](HARDWARE_TEST_PLAN.md): remaining captures and acceptance criteria.
 - [Manual summary](MANUAL_SUMMARY.md), [MIDI chart](MIDI_SPEC.md): reference material.
-- Private `docs/archive/`: historical notes, superseded rather than current procedures.
+- Private working-repo `docs/archive/`: historical notes, excluded from this public snapshot.
